@@ -1,5 +1,5 @@
 from django.urls import include, path
-from django.conf.urls import url
+from django.urls import re_path
 from django.views.generic import TemplateView
 from .views import *
 
@@ -22,12 +22,12 @@ urlpatterns = [
         path('reservation_listes/', companies.reservation_listes, name="all_re"),
         path('bus-disponible-en-ce-moment/', companies.reservation_at_this_time, name="at_time"),
         path('Ajouter/Bus/', companies.AddBusView.as_view(), name='addbus'),
-        url(r'^Bus/(?P<pk>[0-9]+)/update/$', companies.BusUpdateView.as_view(), name='bus_update'),
-        url(r'^Bus/(?P<pk>[0-9]+)/delete/$', companies.BusDeleteView.as_view(), name='bus_delete'),
+        re_path(r'^Bus/(?P<pk>[0-9]+)/update/$', companies.BusUpdateView.as_view(), name='bus_update'),
+        re_path(r'^Bus/(?P<pk>[0-9]+)/delete/$', companies.BusDeleteView.as_view(), name='bus_delete'),
         ###taxi###
         path('Ajouter/Taxi/', companies.AddTaxiView.as_view(), name='addtaxi'),
-        url(r'^Taxi/(?P<pk>[0-9]+)/update/$', companies.TaxiUpdateView.as_view(), name='taxi_update'),
-        url(r'^Taxi/(?P<pk>[0-9]+)/delete/$', companies.TaxiDeleteView.as_view(), name='taxi_delete'),
+        re_path(r'^Taxi/(?P<pk>[0-9]+)/update/$', companies.TaxiUpdateView.as_view(), name='taxi_update'),
+        re_path(r'^Taxi/(?P<pk>[0-9]+)/delete/$', companies.TaxiDeleteView.as_view(), name='taxi_delete'),
         ###end###
         path('rechercher-Reservation/', companies.search_reser, name='search_reser'),
         path('check/reservation/<code>/', companies.check, name="check"),
